@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type {ReactNode} from "react";
-import {ArrowUpRight, Image as ImageIcon, MapPin, MoveRight} from "lucide-react";
-import {safeImage} from "@/lib/public";
+import {ArrowUpRight, MoveRight} from "lucide-react";
+import {localPhotograph,safeImage} from "@/lib/photographs";
+import {PropertyPhoto} from "./property-photo";
 import {money} from "@/lib/stay";
 
 export function Page({eyebrow,title,intro,children}:{eyebrow:string;title:string;intro?:string;children?:ReactNode}) {
@@ -9,14 +10,13 @@ export function Page({eyebrow,title,intro,children}:{eyebrow:string;title:string
     <p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{intro && <p className="page-intro">{intro}</p>}
   </div></section><section className="shell page-body">{children}</section></main>;
 }
-export function Placeholder({kind="garden"}:{kind?:string}) {
-  return <div className={"placeholder "+kind}><span><ImageIcon size={15}/> Photograph placeholder</span></div>;
-}
-export function Photo({url,kind="garden",alt}:{url?:string|null;kind?:string;alt:string}) {
+export function Photo({url,alt,priority=false}:{url?:string|null;alt:string;priority?:boolean}) {
   const image=safeImage(url);
+  const local=image && localPhotograph(image);
+  if (local) return <PropertyPhoto photo={local} className="photo" priority={priority}/>;
   /* External CMS images come from configurable HTTPS origins. */
   // eslint-disable-next-line @next/next/no-img-element
-  return image ? <img className="photo" src={image} alt={alt} loading="lazy" referrerPolicy="no-referrer"/> : <Placeholder kind={kind}/>;
+  return image ? <img className="photo" src={image} alt={alt} loading={priority?"eager":"lazy"} fetchPriority={priority?"high":undefined} referrerPolicy="no-referrer"/> : null;
 }
 export function HouseCard({house,property}:{house:{name:string;slug:string;image_url?:string|null;description?:string|null;capacity?:number;rate_paise?:number|null;whole_booking?:boolean};property:string}) {
   return <article className="card"><Link href={"/havens/"+property+"/"+house.slug}>
@@ -30,7 +30,4 @@ export function HouseCard({house,property}:{house:{name:string;slug:string;image
 export function Empty({children}:{children:ReactNode}) {return <div className="empty">{children}</div>;}
 export function TextLink({href,children}:{href:string;children:ReactNode}) {
   return <Link className="text-link" href={href}>{children} <MoveRight size={19}/></Link>;
-}
-export function Location() {
-  return <span className="location"><MapPin size={16}/> ANAGALPURA, INDIA</span>;
 }

@@ -3,14 +3,16 @@ import Link from "next/link";
 import {Page,Empty,Photo,TextLink} from "@/components/site";
 import {EnquiryForm,AuthForm} from "@/components/forms";
 import {amenities,policySlugs,properties,publicContent} from "@/lib/public";
+import {PropertyPhoto} from "@/components/property-photo";
+import {photograph} from "@/lib/photographs";
 import {supabaseConfigured} from "@/lib/config";
 
 const sections:Record<string,{title:string;eyebrow:string;intro?:string}>={
-  about:{title:"About AHO Havens",eyebrow:"Anagalpura, India",intro:"A private retreat with entire houses and individual bedroom stays."},
+  about:{title:"About AHO Havens",eyebrow:"Anagalpura, Bengaluru",intro:"A private retreat with entire houses and individual bedroom stays."},
   experiences:{title:"Experiences",eyebrow:"At AHO Havens"},
   amenities:{title:"Amenities",eyebrow:"At AHO Havens"},
   events:{title:"Events at AHO Havens",eyebrow:"Private events",intro:"Enquire about getting together in Anagalpura."},
-  gallery:{title:"Gallery",eyebrow:"AHO Havens"},
+  dining:{title:"Dining",eyebrow:"Around the table",intro:"Take a look at the kitchen and dining spaces in the houses."},
   offers:{title:"Offers",eyebrow:"Reservations"},
   contact:{title:"Contact us",eyebrow:"Anagalpura, India"},
   faq:{title:"Frequently asked questions",eyebrow:"Guest information"},
@@ -43,6 +45,14 @@ export default async function Section({params,searchParams}:{params:Promise<{sec
   return <Page {...config} title={content?.title || config.title}>
     {content?.image_url && <Photo url={content.image_url} alt={content.title}/>}
     {content?.body && <p className="prose">{content.body}</p>}
+    {section==="dining" && <div className="resort-subpage-shot">
+      <PropertyPhoto photo={photograph("kitchen-3","aho-7")}/>
+      <div><h2>Kitchen and dining spaces</h2><p className="resort-lede">See the photographed interiors of AHO 5 and AHO 7. Ask about kitchen use and food service when planning your stay.</p><TextLink href="/gallery?view=aho-7">See the house photographs</TextLink></div>
+    </div>}
+    {!content?.image_url && section==="events" && <div className="resort-subpage-shot"><PropertyPhoto photo={photograph("garden-seating")}/>
+      <div><h2>Private gatherings</h2><p className="resort-lede">Tell us your preferred date, guest count and accommodation needs.</p></div></div>}
+    {!content?.image_url && section==="about" && <div className="resort-subpage-shot"><PropertyPhoto photo={photograph("courtyard-tree")}/>
+      <p className="resort-lede">AHO Havens is in Anagalpura, Bengaluru. Explore the houses, their interiors and the outdoor spaces before planning your stay.</p></div>}
     {section==="amenities" && <ul className="amenity-grid">{(await amenities()).map(a=><li key={a.name}><strong>{a.name}</strong>{a.description && <p>{a.description}</p>}</li>)}</ul>}
     {(section==="events" || section==="contact") && <>
       {section==="contact" && <div className="admin-nav">
@@ -52,7 +62,7 @@ export default async function Section({params,searchParams}:{params:Promise<{sec
         {property?.latitude!=null && property?.longitude!=null &&
           <a href={"https://www.google.com/maps/dir/?api=1&destination="+property.latitude+","+property.longitude}>Get directions</a>}
       </div>}
-      {property ? <EnquiryForm kind={section==="events"?"event":"contact"} property={property.id}/> : <Empty>Online enquiries are currently unavailable.</Empty>}
+      <div id="enquire">{property ? <EnquiryForm kind={section==="events"?"event":"contact"} property={property.id}/> : <Empty>Online enquiries are currently unavailable. <Link href="/gallery">See the property photographs</Link>.</Empty>}</div>
     </>}
     {section==="policies" && <ul>{await Promise.all(policySlugs.map(async (slug,index)=>{
       const policy=await publicContent(slug);
@@ -64,6 +74,6 @@ export default async function Section({params,searchParams}:{params:Promise<{sec
       <details><summary>Can I enquire about a private event?</summary><p>Use the <Link href="/events">event enquiry page</Link> to get in touch when enquiries are open.</p></details>
     </div>}
     {section==="about" && <TextLink href="/havens">Explore accommodation</TextLink>}
-    {!content && ["offers","experiences","gallery"].includes(section) && <Empty>No {section==="gallery"?"photographs":section} have been published yet.</Empty>}
+    {!content && ["offers","experiences"].includes(section) && <Empty>No {section} have been published yet.</Empty>}
   </Page>;
 }

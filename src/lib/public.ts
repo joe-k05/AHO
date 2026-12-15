@@ -1,5 +1,6 @@
 import "server-only";
 import {cache} from "react";
+export {safeImage} from "./photographs";
 import {db} from "./db";
 import {supabaseConfigured} from "./config";
 
@@ -19,19 +20,26 @@ export const properties = cache(async () => {
 export const houses = cache(async () => {
   const ids = (await properties()).map(p=>p.id);
   if (!ids.length) return [];
-  const {data} = await db().from("houses").select("id,name,slug,property_id,description,image_url,rules,capacity,rate_paise,whole_booking,room_booking")
+  const {data} = await db().from("houses").select("id,name,slug,property_id,description,image_url,rules,capacity,bathroom_count,rate_paise,whole_booking,room_booking")
     .in("property_id",ids).eq("published",true).eq("out_of_service",false).order("name");
   return data || [];
 });
 export const amenities = cache(async () => {
-  if (!supabaseConfigured) return ["Wi-Fi","Parking","Garden","BBQ","Outdoor games","Indoor games","Gym","Room service","Private kitchen","Pet-friendly accommodation","Bonfire","Private events"].map(name=>({name,description:null}));
-  const {data:eligible} = await db().from("properties").select("id").or("published.eq.true,slug.eq.anagalpura");
+  if (!supabaseConfigured) return [{name:"Garden",description:"Tree-lined paths and shaded outdoor corners."}];
+  const {data:eligible} = await db().from("properties").select("id").eq("published",true);
   if (!eligible?.length) return [];
   const {data} = await db().from("amenities").select("name,description,amenity_locations!inner(available,house_id,bedroom_id)")
     .in("amenity_locations.property_id",eligible.map(property=>property.id))
     .eq("amenity_locations.available",true).is("amenity_locations.house_id",null).is("amenity_locations.bedroom_id",null).order("name");
   return data || [];
 });
+export async function unitAmenities(property:string,scope:"house"|"bedroom",unit:string) {
+  const column=scope==="house"?"house_id":"bedroom_id";
+  const {data}=await db().from("amenity_locations").select("chargeable,amenities!inner(name)")
+    .eq("property_id",property).eq(column,unit).eq("available",true);
+  const rows=(data || []) as unknown as {chargeable:boolean|null;amenities:{name:string}}[];
+  return rows.map(item=>({name:item.amenities.name,chargeable:item.chargeable})).sort((a,b)=>a.name.localeCompare(b.name));
+}
 export async function publicContent(slug:string,locale="en") {
   const current = (await properties())[0];
   if (!current) return null;
@@ -45,16 +53,6 @@ export async function bookingPolicies(property:string):Promise<Record<string,{ti
   if (error || data.length!==policySlugs.length) return null;
   return Object.fromEntries(data.map(({slug,...policy})=>[slug,policy]));
 }
-
-export function safeImage(value:string|null|undefined) {
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    return url.protocol==="https:" && !url.username && !url.password ? url.href : null;
-  } catch { return null; }
-}
-
-
 
 export async function publishedReviews() {
   const ids=(await properties()).map(property=>property.id);

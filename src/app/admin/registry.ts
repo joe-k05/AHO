@@ -1,4 +1,5 @@
 import {z} from "zod";
+import {safeImage} from "@/lib/photographs";
 
 const owner=["owner"];
 const management=["owner","manager"];
@@ -36,7 +37,7 @@ const id=z.uuid(), text=z.string().trim().min(1).max(150), paragraph=z.string().
   slug=z.string().min(1).max(100).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), bool=z.preprocess(v=>v==="on",z.boolean()),
   date=z.iso.date(), paise=z.coerce.number().int().positive().max(1000000000),
   count=z.coerce.number().int().min(1).max(100), nonnegative=z.coerce.number().int().min(0).max(1000000000),
-  image=z.url({protocol:/^https$/}).max(2000);
+  image=z.string().max(2000).refine(value=>safeImage(value)!==null,"Use a listed property photograph or an Property photograph path or HTTPS URL.");
 const optional=<T extends z.ZodType>(schema:T)=>z.preprocess(v=>v==="" || v===undefined ? null:v,schema.nullable());
 const field=(name:string,label:string,type:Field["type"]="text",optional=false):Field=>({name,label,type,optional});
 const choice=(name:string,label:string,options:string[]):Field=>({name,label,type:"select",options});
@@ -68,20 +69,20 @@ export const actions={
     fields:[field("count","Confirmed bedroom count","number"),field("enabled","Enable reservations","checkbox"),
       field("approved","I verified the actual inventory, approved business and booking policies, and completed readiness and payment tests.","checkbox")]},
   house:{roles:management,label:"House",schema:z.object({id:optional(id),internal_name:text,name:optional(text),slug,description:optional(paragraph),
-    rules:optional(paragraph),image_url:optional(image),capacity:optional(count),rate_paise:optional(paise),
+    rules:optional(paragraph),image_url:optional(image),bathroom_count:optional(z.coerce.number().int().min(0).max(100)),capacity:optional(count),rate_paise:optional(paise),
     published:bool,whole_booking:bool,room_booking:bool,out_of_service:bool}),
     fields:[field("internal_name","Internal identifier"),field("name","Public name","text",true),field("slug","URL slug"),
-      field("description","Description","textarea",true),field("rules","House rules","textarea",true),field("image_url","HTTPS photo URL","text",true),
+      field("description","Description","textarea",true),field("rules","House rules","textarea",true),field("bathroom_count","Number of bathrooms","number",true),field("image_url","Property photograph path or HTTPS URL","text",true),
       field("capacity","Guest capacity","number",true),field("rate_paise","Base rate in paise","number",true),field("published","Publish this house","checkbox"),
       field("whole_booking","Enable full-house booking","checkbox"),field("room_booking","Enable bedroom booking","checkbox"),field("out_of_service","Out of service","checkbox")]},
   bedroom:{roles:management,label:"Bedroom",schema:z.object({id:optional(id),house_id:id,internal_name:text,name:optional(text),slug,
-    description:optional(paragraph),bed_setup:optional(text),image_url:optional(image),capacity:optional(count),rate_paise:optional(paise),published:bool,out_of_service:bool}),
+    description:optional(paragraph),bed_setup:optional(text),bathroom_details:optional(z.string().trim().max(500)),image_url:optional(image),capacity:optional(count),rate_paise:optional(paise),published:bool,out_of_service:bool}),
     fields:[field("internal_name","Internal identifier"),field("name","Public name","text",true),field("slug","URL slug"),field("description","Description","textarea",true),
-    field("bed_setup","Bed configuration","text",true),field("image_url","HTTPS photo URL","text",true),field("capacity","Guest capacity","number",true),
+    field("bed_setup","Bed configuration","text",true),field("bathroom_details","Bathroom information","text",true),field("image_url","Property photograph path or HTTPS URL","text",true),field("capacity","Guest capacity","number",true),
     field("rate_paise","Base rate in paise","number",true),field("published","Publish this bedroom","checkbox"),field("out_of_service","Out of service","checkbox")]},
   cms:{roles:content,label:"Page",schema:z.object({slug,locale:z.enum(cmsLocales),title:text,body:z.string().trim().min(1).max(12000),image_url:optional(image),published:bool}),
     fields:[field("slug","Page slug"),choice("locale","Language",[...cmsLocales]),field("title","Page title"),field("body","Content","textarea"),
-      field("image_url","HTTPS image URL","text",true),field("published","Publish this revision","checkbox")]},
+      field("image_url","Property photograph path or HTTPS URL","text",true),field("published","Publish this revision","checkbox")]},
   rate:{roles:management,label:"Nightly rate rule",schema:z.object({label:text,unit:z.string().max(50),from:date,to:date,
     priority:z.coerce.number().int().min(0).max(10000),nightly_paise:paise,weekdays:z.string().regex(/^[1-7](,[1-7])*$/)}),
     fields:[field("label","Rule name"),field("from","First date","date"),field("to","End date (exclusive)","date"),field("priority","Priority","number"),
@@ -140,10 +141,13 @@ export const actions={
       field("minimum_referral_paise","Minimum referral stay value in paise","number"),field("reward_points","Points required per redemption","number"),
       field("reward_paise","Booking reward in paise","number"),field("reward_days","Reward validity in days","number"),field("active","Enable programme","checkbox")]},
   amenity:{roles:management,label:"New amenity",schema:z.object({name:text,category:optional(text),description:optional(paragraph),image_url:optional(image)}),
-    fields:[field("name","Amenity name"),field("category","Category","text",true),field("description","Description","textarea",true),field("image_url","HTTPS photograph URL","text",true)]},
+    fields:[field("name","Amenity name"),field("category","Category","text",true),field("description","Description","textarea",true),field("image_url","Property photograph path or HTTPS URL","text",true)]},
+  amenity_scope:{roles:management,label:"Assign an amenity to accommodation",schema:z.object({amenity_id:id,
+    unit:z.string().regex(/^(house|bedroom):[a-f0-9-]{36}$/i),available:bool,chargeable:bool}),
+    fields:[field("available","Publish as available","checkbox"),field("chargeable","Chargeable","checkbox")]},
   amenity_visibility:{roles:management,label:"Configure amenity",schema:z.object({id,amenity_id:id,name:text,available:bool,chargeable:bool,
     reservation_required:bool,operating_hours:optional(text),restrictions:optional(paragraph),description:optional(paragraph),category:optional(text),image_url:optional(image)}),
-    fields:[field("name","Name"),field("category","Category","text",true),field("description","Description","textarea",true),field("image_url","HTTPS photograph URL","text",true),
+    fields:[field("name","Name"),field("category","Category","text",true),field("description","Description","textarea",true),field("image_url","Property photograph path or HTTPS URL","text",true),
       field("available","Available","checkbox"),field("chargeable","Chargeable","checkbox"),field("reservation_required","Reservation required","checkbox"),
       field("operating_hours","Operating hours","text",true),field("restrictions","Usage restrictions","textarea",true)]}
 } satisfies Record<string,{roles:string[];label:string;schema:z.ZodType;fields:Field[]}>;

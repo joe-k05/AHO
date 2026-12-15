@@ -37,3 +37,8 @@ returning user_id, property_id, role;
 - Use **Payments and exceptions** to inspect unresolved captures. Owners and accountants can request refunds or refresh the existing request. Review the gateway settlement before accounting for a refund.
 - Issue only reviewed accommodation tax documents. The guest can download a payment receipt or print a pro forma, tax invoice or refund acknowledgment. Apply any statutory correction through the approved accounting workflow.
 - Use **QR codes** to download the current printable file. For replacement, create a new code, verify access and revoke the old code after swapping the signage.
+
+## Update the website photographs
+Open **Content management** and save the page as a draft. Use **Preview content** to inspect page text and the selected photograph privately. Set **Published** when the content is ready. A **home-hero** entry controls the home hero image and introduction. Copy a photo path from the asset manifest and put a slash before it, or paste an approved HTTPS URL. Replace the low-resolution originals with an approved high-resolution set when available. Avoid attaching a photo to a house unless its source folder or the owner confirms the association.
+
+Use **Accommodation** to enter the actual bathroom count for each house and the bathroom arrangement for its bedrooms. The photo previews of AHO 5 and AHO 7 do not create listings. Use **Property setup** to make an approved amenity available at the property, house or bedroom level and record when it is chargeable.

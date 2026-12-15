@@ -21,3 +21,6 @@ Estimated infrastructure is one Next.js deployment per environment, one relation
 - For application rollback, use Vercel deployment rollback with a schema-compatible release. Use reviewed forward migrations for schema corrections.
 
 [Vercel Cron documentation](https://vercel.com/docs/cron-jobs/manage-cron-jobs), [Supabase CLI and migrations](https://supabase.com/docs/guides/local-development/cli/getting-started).
+
+## AHO repository and launch modes
+The target repository is [joe-k05/AHO](https://github.com/joe-k05/AHO), with `main` as the deploy branch. Review the luxury-redesign feature branch and its CI before merging. Connect the repository to an approved server-capable Vercel project, with Git preview deployments enabled for feature branches. An informational deployment can omit database and payment credentials. For operational staging, use an approved non-production Supabase project and test gateway settings, with indexing disabled. Apply migration 013 before connecting the application to a database. Promote reviewed revisions from `main` only once the owner has approved the launch configuration.

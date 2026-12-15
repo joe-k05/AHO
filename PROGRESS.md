@@ -1,5 +1,19 @@
 # Implementation status
 
+## Luxury website redesign
+
+| Scope | Status | Details |
+| --- | --- | --- |
+| Photo-led website and navigation | Implemented and verified | Home, accommodation previews, gallery, dining, amenities, events and contact are usable as an informational site. All seven requested viewport widths were tested. |
+| Bundled photographs | Implemented and verified | 28 published images with source provenance, including 8 from AHO 5, 11 from AHO 7, and 9 general exteriors. Three are withheld pending consent. |
+| Booking, guest and staff flows | Implemented and verified locally | Direct booking, concurrency protection, guest checkout, MFA, verified payment receiver and receipt flow are preserved. |
+| Accommodation and CMS | Partially implemented | Added draft previews, managed photo references, bathroom information and scoped amenities. Managed file uploads, configurable gallery ordering, and integrated availability calendars remain. |
+| Razorpay and Resend | Implemented but awaiting configuration | Actual provider credentials and approved sandbox verification are outstanding. |
+| Hosting, domain and paid activation | Blocked by external requirements | No authorised hosting project, linked operational database, verified gateway integration or owner launch approval was supplied. |
+| Gift vouchers, automated WhatsApp and AI concierge | Not implemented | Click-to-chat and search of approved information are available. No automated delivery, AI answers or gift payments are active. |
+
+## Detailed baseline scope
+
 The application runs from this workspace. The project is still pre-launch. A hosted deployment and real payment credentials have not been supplied.
 
 | Module | Status | Verified scope or remaining work |

@@ -11,6 +11,7 @@ export default async function BookingSearch({searchParams}:{searchParams:Promise
   const params=await searchParams;
   const enabled=(await properties()).filter(property=>property.booking_enabled);
   if (!enabled.length || !paymentConfig()) return <Page eyebrow="Reservations" title="Find a stay"><Empty><p>Online reservations are currently closed.</p><Link href="/contact">View contact information</Link></Empty></Page>;
+  const kind=params.kind==="house" || params.kind==="bedroom" ? params.kind : "";
   const query=searchInput.safeParse(params);
   const matching=query.success && enabled.some(p=>p.id===query.data.property) ? query.data : null;
   const results=matching ? await (async()=>{
@@ -20,7 +21,7 @@ export default async function BookingSearch({searchParams}:{searchParams:Promise
       ...collection.filter(h=>h.whole_booking).map(h=>({id:h.id,kind:"house" as const,name:h.name,capacity:h.capacity})),
       ...(rooms || []).filter(room=>collection.some(h=>h.id===room.house_id && h.room_booking)).map(room=>({id:room.id,kind:"bedroom" as const,name:room.name,capacity:room.capacity}))
     ];
-    const checks=await Promise.all(candidates.map(async unit=>({unit,quote:await quoteStay({...matching,adults:1,children:0},[unit])})));
+    const checks=await Promise.all(candidates.filter(unit=>!kind || unit.kind===kind).map(async unit=>({unit,quote:await quoteStay({...matching,adults:1,children:0},[unit])})));
     return checks.filter(row=>row.quote);
   })() : [];
   return <Page eyebrow="Reservations" title="Find a stay">
@@ -29,7 +30,8 @@ export default async function BookingSearch({searchParams}:{searchParams:Promise
       <div className="form-row"><label>Check in<input type="date" name="arrival" min={localDate()} defaultValue={params.arrival} required/></label>
       <label>Check out<input type="date" name="departure" min={localDate()} defaultValue={params.departure} required/></label>
       <label>Adults<input type="number" name="adults" min="1" max="100" defaultValue={params.adults||2} required/></label>
-      <label>Children<input type="number" name="children" min="0" max="100" defaultValue={params.children||0} required/></label></div>
+      <label>Children<input type="number" name="children" min="0" max="100" defaultValue={params.children||0} required/></label>
+      <label>Stay type<select name="kind" defaultValue={kind}><option value="">Any stay</option><option value="house">Entire house</option><option value="bedroom">Bedroom</option></select></label></div>
       <button className="button">Search accommodation</button>
     </form>
     {params.arrival && !matching && <p role="alert">Choose valid dates, a property and a guest count.</p>}

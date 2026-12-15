@@ -1,0 +1,111 @@
+/* Public editorial layouts and responsive photography. */
+.resort-header{position:sticky;top:0;z-index:20;background:var(--paper)}
+.resort-header .bar{min-height:76px;gap:clamp(.8rem,2vw,2.5rem)}
+.resort-header .desktop-nav{margin-left:auto;align-items:center;gap:clamp(.75rem,1.7vw,1.8rem);white-space:nowrap;font-size:.9rem}
+.desktop-nav [aria-current=page],.mobile-nav [aria-current=page]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.38em}
+.nav-account{display:grid;place-items:center;min-width:34px;min-height:44px}
+.nav-more{position:relative}
+.nav-more summary{display:flex;align-items:center;gap:.28rem;cursor:pointer;list-style:none}
+.nav-more summary::-webkit-details-marker,.mobile-nav summary::-webkit-details-marker{display:none}
+.nav-more>div{position:absolute;top:2rem;right:0;min-width:11rem;padding:.65rem 1rem;background:var(--paper);border:1px solid var(--line);display:grid;gap:.75rem;box-shadow:0 12px 26px #1c302414}
+.resort-hero{background:var(--forest);color:#fff8e8;padding:clamp(2.7rem,5vw,5.5rem) 0 clamp(3.2rem,6vw,6rem)}
+.resort-hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,6rem);align-items:center}
+.resort-hero .eyebrow,.resort-closing .eyebrow{display:flex;align-items:center;gap:.6rem;color:#e6d1aa;margin-bottom:1.2rem}
+.resort-hero h1{font-size:clamp(3.25rem,5.6vw,6.05rem);line-height:.94;letter-spacing:-.052em}
+.resort-hero h1 span{display:block}
+.resort-hero-copy>p:not(.eyebrow){color:#efe8db;margin:1.5rem 0;max-width:37ch;line-height:1.65}
+.resort-hero-images{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.48fr);gap:clamp(.6rem,1.3vw,1.3rem);align-items:end;max-width:640px;justify-self:end;width:100%}
+.resort-hero-primary{padding:0 0 .9rem .9rem;border-left:1px solid #b79b68;border-bottom:1px solid #b79b68}
+.resort-hero-primary img,.resort-hero-secondary img{width:100%;height:auto;object-fit:cover;display:block}
+.resort-hero-primary img{aspect-ratio:1.16}
+.resort-hero-secondary{margin-bottom:clamp(1.2rem,4vw,4rem)}
+.resort-hero-secondary img{aspect-ratio:.83}
+.resort-reservation{position:relative;margin-top:-1.65rem;z-index:1}
+.resort-availability{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.3rem;background:var(--ivory);padding:1.25rem clamp(1rem,3vw,2.25rem);border:1px solid var(--line);box-shadow:0 7px 20px #243d3010}
+.resort-availability h2{font-size:1.95rem;line-height:1.05}
+.resort-availability p{color:#545748;font-size:.9rem;margin-top:.2rem}
+.resort-search{grid-template-columns:1fr 1fr .65fr .65fr 1fr auto;align-items:end}
+.resort-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,8rem);padding-block:clamp(3.5rem,8vw,8rem);align-items:end}
+.resort-intro .eyebrow{margin-bottom:.7rem}
+.resort-lede{font-size:clamp(1rem,1.5vw,1.15rem);color:#4f5348;margin-bottom:1.2rem}
+.resort-home .section-heading h2{margin-bottom:.5rem}
+.resort-houses{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,4rem)}
+.resort-house-photo{display:block;overflow:hidden}
+.resort-house-photo img,.resort-dining-events img{width:100%;aspect-ratio:1.62;object-fit:cover;display:block}
+.resort-house-photo img,.gallery-thumb img{transition:transform .24s ease}
+.resort-house-photo:hover img,.gallery-thumb:hover img{transform:scale(1.035)}
+.resort-house-caption{display:flex;align-items:end;justify-content:space-between;gap:.7rem;padding-block:1.2rem .6rem;border-bottom:1px solid var(--line)}
+.resort-house-caption .eyebrow{margin-bottom:.3rem}
+.resort-house>p{margin-top:.65rem;color:#4f5348}
+.resort-arrow{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line)}
+.resort-arrow:hover{background:var(--forest);color:white}
+.resort-published{margin-bottom:2rem}
+.resort-editorial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(1.5rem,7vw,7rem);align-items:center}
+.resort-editorial-photo{padding:.7rem;border:1px solid var(--line)}
+.resort-editorial-photo img{width:100%;aspect-ratio:1.45;object-fit:cover;display:block}
+.resort-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.resort-amenities{display:flex;gap:.35rem 1.1rem;list-style:none;flex-wrap:wrap;margin-top:1.1rem;color:#4f5348}
+.resort-amenities li{border-top:1px solid var(--line);padding-top:.35rem}
+.resort-dining-events{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem)}
+.resort-dining-events article .eyebrow{margin-top:1.1rem}
+.resort-dining-events article .text-link{margin-top:.9rem}
+.resort-gallery-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.resort-gallery-strip img{width:100%;aspect-ratio:1.3;object-fit:cover}
+.resort-closing{background:var(--forest);color:#fff8e8;text-align:center}
+.resort-closing .eyebrow,.resort-actions{justify-content:center}
+.resort-actions{display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap;margin-top:1.3rem}
+.resort-actions>a:not(.button){text-decoration:underline;text-underline-offset:.3em}
+.resort-closing .form-stack{margin:2rem auto 0;text-align:left}
+.resort-footer{border-top:1px solid #f5f0e648}
+.resort-footer a:hover{color:#f4d79f}
+.page-heading{border-bottom:1px solid var(--line)}
+.page-heading .page-intro{color:#4f5348}
+.gallery-filters{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.gallery-filters a{padding:.5rem .85rem;border:1px solid var(--line);min-height:43px}
+.gallery-filters [aria-current=page]{background:var(--forest);color:#fff}
+.photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:1.75rem 1rem}
+.gallery-thumb{display:block;overflow:hidden;width:100%;background:var(--ivory);cursor:zoom-in}
+.gallery-thumb img{width:100%;aspect-ratio:1.35;object-fit:cover;display:block}
+.photo-gallery figcaption{font-size:.87rem;color:#4f5348;margin-top:.5rem}
+.photo-dialog{background:var(--paper);color:var(--ink);width:min(100% - 2rem,37rem);max-height:calc(100% - 2rem);padding:1rem;margin:auto;border:1px solid var(--line);overflow:auto}
+.photo-dialog::backdrop{background:#141d17d9}
+.photo-dialog img{display:block;margin:auto;max-height:65vh;width:auto;height:auto;max-width:100%;object-fit:contain}
+.photo-controls{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.photo-controls button{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line);cursor:pointer}
+.photo-controls button:last-child{margin-left:auto}
+.photo-dialog p{text-align:center;margin-top:.7rem}
+.preview-intro{display:grid;gap:.7rem;padding-bottom:1.4rem}
+.resort-subpage-shot{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,4vw,4rem);align-items:center;margin-bottom:2rem}
+.resort-subpage-shot img{width:100%;aspect-ratio:1.5;object-fit:cover}
+@media(max-width:1050px){
+  .resort-header .desktop-nav,.resort-header .nav-account{display:none}
+  .resort-header .mobile-nav{display:block;order:3}
+  .resort-header .header-book{margin-left:auto}
+  .resort-header .mobile-nav summary{display:grid;place-items:center;min-width:42px;min-height:44px;cursor:pointer}
+  .resort-header .mobile-nav nav{position:absolute;inset:100% 0 auto;background:var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.2rem;padding:1rem max(1.25rem,(100vw - 1240px)/2);border-bottom:1px solid var(--line)}
+  .mobile-nav nav a{padding:.3rem 0}
+}
+@media(max-width:800px){
+  .resort-search{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .resort-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem}
+  .resort-hero-images{gap:.55rem}
+}
+@media(max-width:620px){
+  .resort-header .bar{min-height:65px;gap:.55rem}
+  .resort-header .brand{font-size:1.75rem;gap:.4rem}
+  .resort-header .mark{width:31px}
+  .resort-header .header-book{padding-inline:.55rem;font-size:.79rem;white-space:nowrap}
+  .resort-hero{padding:2.2rem 0 3.5rem}
+  .resort-hero-grid,.resort-intro,.resort-houses,.resort-editorial,.resort-dining-events,.resort-subpage-shot{grid-template-columns:1fr}
+  .resort-hero-grid{gap:1.65rem}
+  .resort-hero-primary img{aspect-ratio:1.45}
+  .resort-hero-secondary{margin-bottom:.9rem}
+  .resort-availability{grid-template-columns:auto minmax(0,1fr);gap:.65rem}
+  .resort-availability .button{grid-column:2;justify-self:start}
+  .resort-search{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .resort-search .button{align-self:stretch}
+  .resort-gallery-strip{gap:.4rem}
+  .resort-intro{gap:1rem}
+}
+
+#main,#welcome,#enquire{scroll-margin-top:6rem}

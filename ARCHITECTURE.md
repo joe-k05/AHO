@@ -20,3 +20,6 @@ Bookings use half-open date ranges in the property time zone. Each bedroom is on
 Money is stored in INR paise. Nightly rules use highest numeric priority, then a matching unit-specific rule before a property-wide rule, then rule ID. The booking transaction validates the full price and amount due against the accepted checkout. Captured payment, reservation state, and refunds have distinct records.
 
 The service worker caches a single static information fallback. Private and financial routes always use the network, and public pages use the fallback only when a navigation request fails.
+
+## Public presentation
+The homepage and gallery use bundled WebP assets from a typed manifest. House photo previews under `/havens/preview/:house` are independent of publishable inventory. A paid reservation still depends on the existing booked-property, date, inventory and payment checks. The search interface can filter whole houses or bedrooms and delegates pricing and availability to the same server queries. CMS previews under `/admin/content-preview/:slug` require the property scope and staff MFA and are excluded from indexing.

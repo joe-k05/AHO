@@ -16,3 +16,6 @@ Foreign keys prevent a room or operational record from crossing property boundar
 Monitor expired holds and the reconciliation queue. Missing or mismatched captures are never interpreted as a successful booking. Immutable issued documents are append-only. Stock quantity and movement history commit together.
 
 Backups need to account for Supabase Auth, database records, storage objects if introduced, and secrets held in the deployment environment. Test restores in an isolated project.
+
+## Redesign migration
+Migration `202612150013_accommodation_details.sql` adds nullable house bathroom counts and bedroom bathroom descriptions. It leaves all existing room, pricing and allocation records intact. Apply database changes before deploying the redesigned code. For rollback, restore the previous application deployment and leave the additive columns in place to retain owner-entered values.

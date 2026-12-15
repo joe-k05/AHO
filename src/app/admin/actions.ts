@@ -158,6 +158,14 @@ export async function editAdmin(_:FormState,form:FormData):Promise<FormState> {
         if (error) return {error};
         return save("amenity_locations",{amenity_id:data.id});
       }
+      case "amenity_scope": {
+        const {amenity_id,unit,...flags}=actions.amenity_scope.schema.parse(input);
+        const [kind,unitId]=unit.split(":");
+        const target=z.uuid().parse(unitId);
+        const {data}=await client.from("amenities").select("id").eq("id",amenity_id).eq("organisation_id",profile.organisation_id).maybeSingle();
+        if (!data) throw new Error("Amenity unavailable");
+        return save("amenity_locations",{...flags,amenity_id,house_id:kind==="house"?target:null,bedroom_id:kind==="bedroom"?target:null});
+      }
       case "amenity_visibility": {
         const {amenity_id,id,...value}=actions.amenity_visibility.schema.parse(input);
         const {data:location}=await client.from("amenity_locations").select("id").eq("id",id).eq("amenity_id",amenity_id).eq("property_id",property).maybeSingle();

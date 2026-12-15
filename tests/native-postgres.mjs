@@ -6,8 +6,8 @@ import pg from "pg";
 const connection=process.env.AHO_TEST_DATABASE_URL;
 if (!connection) throw new Error("Set AHO_TEST_DATABASE_URL to a dedicated, empty local database.");
 const url=new URL(connection);
-if (!["localhost","127.0.0.1"].includes(url.hostname) || url.pathname!=="/aho_havens_test") {
-  throw new Error("The concurrency test requires the loopback database aho_havens_test.");
+if (!["localhost","127.0.0.1"].includes(url.hostname) || !/^\/aho_havens_test(?:_[a-z0-9]+)?$/.test(url.pathname)) {
+  throw new Error("The concurrency test requires a loopback database named aho_havens_test or with an isolated test suffix.");
 }
 const pool=new pg.Pool({connectionString:connection,max:6});
 try {

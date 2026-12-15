@@ -10,3 +10,10 @@
 - [ ] Verify staged migration, restore, monitoring and Vercel Cron authentication. Record a verified URL and test it after cutover.
 - [ ] Obtain explicit owner approval for live credentials, capture rules, gateway webhook verification, and tested refunds.
 - [ ] Record owner activation in **Property setup**. Test the informational site and private portal before indexing or announcing booking availability.
+
+## Redesigned site checks
+- [ ] Review the gallery and confirm consent separately for the three withheld photographs before using them.
+- [ ] Approve property, room, event, dining and SEO content. Verify any newly entered contact details, policies and capacities.
+- [ ] Apply migration 013 and confirm existing inventory can still be edited.
+- [ ] Run a real sandbox checkout and refund on approved staging. Keep production indexing and real payments inactive until approved.
+- [ ] Connect the approved GitHub repository to an authorised hosting project and verify the resulting informational or operational URL.

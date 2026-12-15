@@ -40,3 +40,6 @@ For native PostgreSQL concurrency and browser verification against local Supabas
 - [Feature status and outstanding work](PROGRESS.md)
 - [Integration setup](INTEGRATIONS.md)
 - [System architecture](ARCHITECTURE.md), [database guide](DATABASE.md), and [security model](SECURITY.md)
+
+## Public website redesign
+The public preview includes the homepage, two photographed house previews, dining, events, and a filterable gallery. It runs with no database or payment credentials. House previews are separate from database listings and show no availability or rates. See [ASSET_MANIFEST.md](ASSET_MANIFEST.md) for the public photographs and their provenance.

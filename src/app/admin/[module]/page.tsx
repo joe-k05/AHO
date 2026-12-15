@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type {ReactNode} from "react";
 import {randomUUID} from "node:crypto";
 import {notFound} from "next/navigation";
@@ -53,7 +54,7 @@ export default async function Management({params,searchParams}:{params:Promise<{
         const {data:profile,error}=await client.from("properties").select("*").eq("id",property).single();
         if (error) return <Empty>Property unavailable.</Empty>;
         const {data:brand}=await client.from("brand_settings").select("*").eq("organisation_id",profile.organisation_id).maybeSingle();
-        const [rooms,facilities]=await Promise.all([list("bedrooms","id"),
+        const [{bedrooms:rooms,options},facilities]=await Promise.all([inventory(),
           list("amenity_locations","*, amenities(*)")]);
         return <><AdminForm property={property} command="property" initial={profile}/>
           {assignment.role==="owner" && <>
@@ -64,11 +65,20 @@ export default async function Management({params,searchParams}:{params:Promise<{
           <h2>Amenities</h2>
           {facilities.map(item=>{
             const meta=item.amenities as Row;
-            return <Item title={str(meta.name)} key={str(item.id)}>
+            const unit=item.house_id?"house:"+item.house_id:item.bedroom_id?"bedroom:"+item.bedroom_id:null;
+            const scope=unit ? options.find(option=>option.id===unit)?.label : "Property";
+            return <Item title={str(meta.name)+" · "+(scope||"Accommodation")} key={str(item.id)}>
               <AdminForm property={property} command="amenity_visibility" initial={{...item,...meta}} fixed={{id:str(item.id),amenity_id:str(meta.id)}}/>
             </Item>;
           })}
           <AdminForm property={property} command="amenity"/>
+          {!!options.length && !!facilities.length && <AdminForm property={property} command="amenity_scope">
+            <SelectRows name="amenity_id" label="Amenity" rows={Array.from(new Map(facilities.map(item=>{
+              const amenity=item.amenities as Row;
+              return [str(amenity.id),{id:str(amenity.id),label:str(amenity.name)}] as const;
+            })).values())}/>
+            <SelectRows name="unit" label="House or bedroom" rows={options}/>
+          </AdminForm>}
         </>;
       }
       case "accommodation": {
@@ -86,8 +96,9 @@ export default async function Management({params,searchParams}:{params:Promise<{
       }
       case "content": {
         const entries=await list("cms_entries","*","updated_at");
-        return <><p className="status">Page slugs include home, about, experiences, events, offers, amenities, gallery, contact, faq, and {policySlugs.join(", ")}.</p>
+        return <><p className="status">Page slugs include home, home-hero, about, experiences, dining, events, offers, amenities, gallery, contact, faq, and {policySlugs.join(", ")}.</p>
           {entries.map(row=><Item key={str(row.slug)+str(row.locale)} title={str(row.title)+" · "+row.locale+" · revision "+row.revision}>
+            <Link href={"/admin/content-preview/"+row.slug+"?property="+property+"&locale="+row.locale}>Preview content</Link>
             <AdminForm property={property} command="cms" initial={row}/>
           </Item>)}<Item title="Create a page or translation"><AdminForm property={property} command="cms"/></Item></>;
       }

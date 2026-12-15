@@ -6,7 +6,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap> {
   const listed=await properties();
   const rooms=await houses();
   const policies=(await Promise.all(policySlugs.map(async slug=>await publicContent(slug)?"/policies/"+slug:null))).filter(Boolean);
-  return ["","/havens","/about","/experiences","/events","/contact","/amenities","/gallery","/offers","/faq","/policies",...policies,
+  return ["","/havens","/about","/experiences","/dining","/events","/contact","/amenities","/gallery","/offers","/faq","/policies",...policies,
     ...rooms.map(h=>"/havens/"+listed.find(p=>p.id===h.property_id)!.slug+"/"+h.slug)].map(path=>({url:appUrl+path}));
 }
 

@@ -71,6 +71,8 @@ test("owner signs in, verifies TOTP, loads property dashboard and saves a draft 
   await page.getByLabel("URL slug").last().fill("test-draft-"+unique);
   await page.getByRole("button",{name:"Save",exact:true}).last().click();
   await expect(page.getByText("Local draft "+unique+" · Draft")).toBeVisible();
+  await page.goto("/admin/content-preview/terms?property="+property+"&locale=en");
+  await expect(page.getByRole("heading",{name:"Fixture terms"})).toBeVisible();
 });
 test("guest signs in, searches availability, sees authoritative totals and creates a hold",async({page})=>{
   await page.goto("/login");
