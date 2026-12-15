@@ -1,0 +1,24 @@
+project_id = "aho-havens"
+[api]
+port = 35431
+[db]
+port = 35432
+shadow_port = 35430
+major_version = 17
+[db.seed]
+enabled = false
+[studio]
+port = 35433
+[local_smtp]
+port = 35434
+[analytics]
+enabled = false
+[auth]
+site_url = "http://localhost:3048"
+additional_redirect_urls = ["http://localhost:3048/auth/callback", "http://localhost:3000/auth/callback", "http://localhost:3024/auth/callback"]
+enable_signup = true
+[auth.email]
+enable_confirmations = true
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
