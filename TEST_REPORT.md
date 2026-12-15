@@ -1,5 +1,36 @@
 # Verification report
 
+## Luxury redesign checks
+
+| Check | Result |
+| --- | --- |
+| npm ci, lint, strict TypeScript and production build | Passed |
+| Vitest | 14 passed across booking and photographic assets |
+| Local Supabase | All 13 migrations applied |
+| Native PostgreSQL | 8 independent-connection scenarios passed in a fresh local test database |
+| Public Playwright | 11 passed, one duplicate-width case intentionally skipped in the mobile project |
+| Supabase Playwright | 2 passed, covering MFA, inventory edits, private content preview, booking and signed payment callback |
+| Dependency audit | Zero known vulnerabilities reported |
+| Responsive sweep | 320, 375, 390, 768, 1024, 1440 and 1920 px across home, accommodation, gallery and dining |
+| Automated accessibility | No axe violations on homepage and gallery in the tested Chromium desktop and mobile profiles |
+
+## Lighthouse
+
+Lighthouse 13.8.0 ran against a production build on loopback with payments, database configuration and indexing disabled. These are individual runs under Lighthouse emulation.
+
+| Route and preset | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Homepage, mobile | 100 | 100 | 100 | 69 |
+| Gallery, desktop | 100 | 100 | 100 | 69 |
+
+The SEO deduction was for the deliberate noindex policy. The first scan also found a missing browser icon. The icon was added, verified over HTTP, and both reports were rerun. Real hosted performance and indexing were not measured.
+
+## Visual review
+
+Fourteen full-page captures were generated for home, accommodation, AHO 5, gallery, dining, events and contact at desktop and mobile sizes. Local captures and raw Lighthouse reports are in the ignored `artifacts/` folder. Actual provider checkout, refund settlement, mail delivery and hosting remain unverified.
+
+## Baseline verification before redesign
+
 ## Build and static checks
 
 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm audit --audit-level=high`. The production build compiled the application routes. The dependency scan reported zero known vulnerabilities at verification time.
