@@ -1,4 +1,5 @@
 import type {NextConfig} from "next";
+const buildCommit=process.env.COMMIT_REF;
 const development=process.env.NODE_ENV!=="production";
 const csp=[
   "default-src 'self'",
@@ -21,6 +22,7 @@ const config:NextConfig={
   async headers() {
     return [{source:"/:path*",headers:[
       {key:"X-Content-Type-Options",value:"nosniff"},
+      ...(buildCommit && /^[a-f0-9]{40}$/i.test(buildCommit)?[{key:"X-AHO-Revision",value:buildCommit}]:[]),
       {key:"Referrer-Policy",value:"strict-origin-when-cross-origin"},
       {key:"X-Frame-Options",value:"DENY"},
       {key:"Permissions-Policy",value:"camera=(), microphone=(), geolocation=()"},

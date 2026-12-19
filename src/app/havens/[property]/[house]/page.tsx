@@ -1,3 +1,4 @@
+import {SaveHaven} from "@/components/saved-havens";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {Page,Photo} from "@/components/site";
@@ -15,6 +16,7 @@ export default async function House({params}:{params:Promise<{property:string;ho
   const {data:rooms}=await db().from("bedrooms").select("id,name,slug,capacity").eq("house_id",house.id).eq("published",true).eq("out_of_service",false).order("name");
   const facilities=await unitAmenities(property.id,"house",house.id);
   return <Page eyebrow={property.name} title={house.name} intro={house.description}>
+    <SaveHaven href={"/havens/"+key.property+"/"+key.house} name={house.name}/>
     <Photo url={house.image_url} alt={house.name}/>
     <div className="panel"><p>Up to {house.capacity} guests</p>{house.bathroom_count!=null && <p>Bathrooms {house.bathroom_count}</p>}{house.room_booking && !!rooms?.length && <p>Published bedrooms {rooms.length}</p>}{house.whole_booking && house.rate_paise && <p>Entire house from {money(house.rate_paise)} per night</p>}
     {house.rules && <p className="prose">{house.rules}</p>}</div>

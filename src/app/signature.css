@@ -1,0 +1,61 @@
+.signature-scene{--travel:0;position:relative;background:#111f17;color:#fff7e7;height:145svh}
+.signature-sticky{position:sticky;top:75px;min-height:calc(100svh - 75px);isolation:isolate;overflow:hidden;display:grid;align-items:center}
+.signature-landscape{position:absolute;inset:0;z-index:-1;background-position:center;background-size:cover;opacity:calc(var(--travel)*.52);transform:scale(calc(1.09 - var(--travel)*.09))}
+.signature-sticky:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e1a1260 0%,transparent 38%,#101d17cc 100%);pointer-events:none}
+.signature-inner{position:relative;display:grid;place-items:center;gap:clamp(.8rem,2.5vh,1.35rem);padding-block:clamp(1.8rem,5vh,3.5rem);text-align:center}
+.signature-location{display:flex;align-items:center;gap:.8rem;color:#ddc99f;text-transform:uppercase;letter-spacing:.22em;font-size:.67rem;font-weight:700}
+.signature-location span{height:1px;width:clamp(16px,4vw,48px);background:#b79b6890}
+.signature-mark{--shine:.5;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,880px,102vh);gap:clamp(.6rem,2.2vw,2rem);align-items:center;cursor:crosshair;isolation:isolate}
+.signature-letter{position:relative;display:block;aspect-ratio:250/280;width:100%;overflow:visible}
+.signature-letter svg,.signature-letter canvas{display:block;width:100%;height:100%;overflow:visible}
+.signature-a svg{fill:#d1b384}
+.signature-a canvas{position:absolute;inset:0;opacity:0}
+.signature-a canvas[data-ready=true]{opacity:1}
+.signature-a:has(canvas[data-ready=true]) svg{opacity:.17}
+.signature-a,.signature-h{opacity:clamp(0,calc(1 - var(--travel)*1.8),1);transform:translateX(calc(var(--travel)*-12%))}
+.h-draw{fill:none;stroke:#eac58a;stroke-width:2;stroke-dasharray:1;animation:aho-trace 1.65s cubic-bezier(.2,.8,.2,1) both}
+.h-solid{fill:#f6ead0;animation:aho-fill 1.55s .08s ease both}
+.h-guides{stroke:#c5a875;fill:none;stroke-width:.6;opacity:.55}
+.signature-o{transform-origin:center;transform:translateX(calc(var(--travel)*-106%)) scale(calc(1 + var(--travel)*3.9));opacity:clamp(0,calc(1.8 - var(--travel)*1.8),1);z-index:-1}
+.o-glint{stroke-dasharray:.10 .90;stroke-dashoffset:calc(var(--shine) - .5);animation:ring-glow 5s ease-in-out infinite;transition:stroke-dashoffset .15s}
+.signature-mote{position:absolute;width:3px;height:3px;background:#f7dd9d;border-radius:50%;box-shadow:0 0 12px #e8c982;opacity:.5;animation:aho-drift 7s both infinite alternate;pointer-events:none}
+.mote-a{left:13%;top:14%}.mote-b{left:48%;top:6%;animation-delay:-2s}.mote-c{left:79%;top:85%;animation-delay:-3s}.mote-d{left:96%;top:19%;animation-delay:-5s}
+.signature-caption{position:relative;text-shadow:0 1px 10px #0e1c14b3;z-index:2}
+.signature-caption h1{font-size:clamp(2.45rem,5.1vw,5.1rem);letter-spacing:-.045em;line-height:.98}
+.signature-caption h1 span+span{margin-left:.13em}
+.signature-caption p{color:#f7ead1;max-width:55ch;margin:.85rem auto 1.1rem;font-size:clamp(.88rem,1.5vw,1rem)}
+.signature-actions{display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap;text-shadow:none}
+.signature-actions .text-link{color:#fff7e7;border-color:#c5a875}
+.signature-actions .button{min-height:42px}
+@keyframes aho-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes aho-fill{0%,42%{opacity:.14}100%{opacity:1}}
+@keyframes ring-glow{0%,100%{opacity:.38}50%{opacity:1}}
+@keyframes aho-drift{to{transform:translate(15px,-17px);opacity:0}}
+@media (max-width:670px){
+ .signature-scene{height:110svh}
+ .signature-sticky{top:64px;min-height:calc(88svh - 64px)}
+ .signature-inner{gap:1rem;padding-block:2.5rem}
+ .signature-caption h1 span{display:block}
+ .signature-caption h1 span+span{margin-left:0}
+ .signature-caption p{max-width:34ch}
+ .signature-mark{gap:.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+ .signature-scene{height:auto}
+ .signature-sticky{position:relative;top:0}
+ .signature-a canvas{display:none}
+ .signature-a:has(canvas[data-ready=true]) svg{opacity:1}
+ .signature-mote{display:none}
+}
+.signature-actions .text-link svg{transition:transform .2s ease}
+.signature-actions .text-link:hover svg{transform:translateY(3px)}
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  .resort-editorial-photo,.resort-dining-events article img,.resort-gallery-strip{
+   animation:aho-reveal linear both;
+   animation-timeline:view();
+   animation-range:entry 0% cover 23%;
+  }
+ }
+}
+@keyframes aho-reveal{from{opacity:.55;transform:translateY(24px)}to{opacity:1;transform:none}}

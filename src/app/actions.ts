@@ -32,7 +32,9 @@ export async function enquiry(_:FormState,form:FormData):Promise<FormState> {
     return error ? fail("The subscription could not be saved.") : {message:"You’re subscribed."};
   }
   if (!input.name || !input.message || (input.kind==="event" && (!input.event_date || !input.guest_count))) return fail("Complete all required fields.");
-  const {error}=await db().from("enquiries").insert({property_id:input.property,kind:input.kind,email:input.email,
+  const user=await currentUser();
+  const guestLink=user?.email_confirmed_at && user.email?.toLowerCase()===input.email ? {guest_user_id:user.id}: {};
+  const {error}=await db().from("enquiries").insert({property_id:input.property,kind:input.kind,email:input.email,...guestLink,
     name:input.name,message:input.message,event_date:input.event_date,guest_count:input.guest_count});
   return error ? fail("The enquiry could not be saved. Please try again.") : {message:"Your enquiry has been received."};
 }

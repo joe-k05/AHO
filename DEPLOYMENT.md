@@ -24,3 +24,9 @@ Estimated infrastructure is one Next.js deployment per environment, one relation
 
 ## AHO repository and launch modes
 The target repository is [joe-k05/AHO](https://github.com/joe-k05/AHO), with `main` as the deploy branch. Review the luxury-redesign feature branch and its CI before merging. Connect the repository to an approved server-capable Vercel project, with Git preview deployments enabled for feature branches. An informational deployment can omit database and payment credentials. For operational staging, use an approved non-production Supabase project and test gateway settings, with indexing disabled. Apply migration 013 before connecting the application to a database. Promote reviewed revisions from `main` only once the owner has approved the launch configuration.
+
+## AHO Havens production deployment
+
+The existing Netlify project serves [AHO Havens](https://aho-afj6.netlify.app/) from the [main branch](https://github.com/joe-k05/AHO/tree/main). Apply migration `202612190014_guest_portal.sql` to each configured Supabase environment before using the inventory calendar or enquiry replies. The informational homepage, local saved havens, and profile drawer work without Supabase credentials.
+
+Check the production deploy's source commit in Netlify. When Netlify supplies `COMMIT_REF`, the HTTP response includes the same public commit identifier as `X-AHO-Revision`. Confirm the homepage, gallery, property previews, and closed booking state before enabling any operational settings.

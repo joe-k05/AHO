@@ -1,0 +1,43 @@
+.profile-control{order:2;flex:none}
+.resort-header .mobile-nav{order:3}
+.profile-button{display:grid;place-items:center;min-width:42px;min-height:42px;border:1px solid #c9bea8;border-radius:50%;color:var(--forest);cursor:pointer;background:var(--paper)}
+.profile-button:hover{background:var(--ivory)}
+.profile-drawer{position:fixed;inset:0 0 0 auto;width:min(100%,430px);height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;background:var(--paper);color:var(--ink);border-left:1px solid var(--line);overflow:auto;animation:drawer-enter .3s ease both}
+.profile-drawer::backdrop{background:#101b16a8}
+.profile-drawer-content{position:relative;min-height:100%;display:flex;flex-direction:column;padding:clamp(1.2rem,5vw,2.6rem);text-align:left}
+.profile-drawer h2{font-size:clamp(3rem,8vw,4rem);margin-block:.4rem 1.3rem}
+.drawer-close{position:absolute;top:1rem;right:1rem}
+.profile-drawer nav{display:grid;margin-bottom:2rem}
+.profile-drawer nav p{padding:.75rem 0}
+.profile-drawer nav a,.drawer-admin{display:flex;gap:.65rem;align-items:center;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid var(--line);color:var(--forest)}
+.profile-drawer nav a:hover,.drawer-admin:hover{color:#74562d}
+.drawer-admin{margin-top:auto;justify-content:flex-start;border-top:1px solid var(--line);border-bottom:0}
+.drawer-admin svg:last-child{margin-left:auto}
+.portal-links{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.3rem;align-items:center}
+.portal-links a{min-height:40px;padding:.45rem .75rem;border:1px solid var(--line)}
+.portal-links a:hover{background:var(--ivory)}
+.portal-panel{background:var(--paper);border:1px solid var(--line);padding:1.05rem;margin-block:1rem}
+.portal-panel h2{font-size:2.15rem;margin-bottom:.7rem}
+.portal-panel+.portal-panel{margin-top:1.2rem}
+.portal-list{display:grid;gap:.75rem;padding:0;list-style:none}
+.portal-list li{border-bottom:1px solid var(--line);padding:.65rem 0}
+.portal-list time{display:block;color:#5f5949;font-size:.88rem}
+.calendar-control{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin-bottom:1rem}
+.calendar-grid{min-width:650px;font-size:.84rem}
+.calendar-grid th,.calendar-grid td{text-align:center;padding:.55rem .35rem}
+.calendar-grid :is(th,td):first-child{text-align:left;min-width:8.5rem}
+.calendar-free{background:#e6eee2;color:#23352b}
+.calendar-blocked{background:#ede0d5;color:#583a2e}
+.calendar-unknown{background:#eee9dd;color:#514737}
+.admin-nav{background:var(--ivory);padding:.7rem;gap:.3rem .7rem;border:1px solid var(--line)}
+.admin-nav a{display:block;padding:.3rem .4rem;line-height:1.4;font-size:.89rem}
+.save-haven{display:inline-flex;align-items:center;gap:.4rem;min-height:39px;padding:.35rem .65rem;color:var(--forest);border:1px solid var(--line);font-size:.9rem;background:var(--paper);cursor:pointer}
+.save-haven[aria-pressed=true]{background:var(--ivory)}
+@keyframes drawer-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@media(max-width:425px){.profile-button{min-width:36px;min-height:36px}.resort-header .mobile-nav summary{min-width:34px}}
+@media(max-width:360px){
+ .resort-header .bar.shell{width:calc(100% - 1rem);gap:.35rem}
+ .resort-header .header-book svg{display:none}
+ .resort-header .header-book{padding-inline:.45rem}
+}
+@media(prefers-reduced-motion:reduce){.profile-drawer{animation:none}}

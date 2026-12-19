@@ -25,6 +25,7 @@ export default async function BookingSearch({searchParams}:{searchParams:Promise
     return checks.filter(row=>row.quote);
   })() : [];
   return <Page eyebrow="Reservations" title="Find a stay">
+    <p><Link className="text-link" href={"/availability?property="+(params.property||enabled[0].id)}>Browse the availability calendar</Link></p>
     <form className="panel form-stack" action="/book">
       <label>Property<select name="property" defaultValue={params.property||enabled[0].id}>{enabled.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
       <div className="form-row"><label>Check in<input type="date" name="arrival" min={localDate()} defaultValue={params.arrival} required/></label>

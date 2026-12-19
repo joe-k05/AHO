@@ -66,6 +66,12 @@ export async function editAdmin(_:FormState,form:FormData):Promise<FormState> {
         const {id,...value}=actions.enquiry.schema.parse(input);
         return save("enquiries",value,id);
       }
+      case "enquiry_reply": {
+        const {id,body}=actions.enquiry_reply.schema.parse(input);
+        const {data}=await client.from("enquiries").select("id").eq("id",id).eq("property_id",property).not("guest_user_id","is",null).maybeSingle();
+        if (!data) return {error:true};
+        return save("enquiry_replies",{enquiry_id:id,author_id:user.id,body});
+      }
       case "quote": {
         const {id,items}=actions.quote.schema.parse(input);
         const lines=items.split(/\r?\n/).filter(line=>line.trim()).map(line=>{

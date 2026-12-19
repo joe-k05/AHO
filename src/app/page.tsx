@@ -1,8 +1,9 @@
 import Link from "next/link";
-import {ArrowUpRight,CalendarDays,MapPin} from "lucide-react";
+import {ArrowDown,ArrowUpRight,CalendarDays,MapPin} from "lucide-react";
 import {amenities,houses,properties,publicBrand,publicContent,publishedReviews,safeImage} from "@/lib/public";
-import {HouseCard,Photo,TextLink} from "@/components/site";
+import {HouseCard,TextLink} from "@/components/site";
 import {PropertyPhoto} from "@/components/property-photo";
+import {SignatureHero} from "@/components/signature-hero";
 import {HousePreviews} from "@/components/house-previews";
 import {EnquiryForm} from "@/components/forms";
 import {paymentConfig} from "@/lib/config";
@@ -22,20 +23,14 @@ export default async function Home() {
   const enquiry=property ? "/contact#enquire" : "/contact";
   const tagline=brand.tagline.match(/^(.+?[.!?])\s+(.+)$/);
   return <main id="main" className="resort-home">
-    <section className="resort-hero"><div className="shell resort-hero-grid">
-      <div className="resort-hero-copy">
-        <p className="eyebrow"><MapPin size={14}/> Anagalpura, Bengaluru</p>
-        <h1>{tagline?<><span>{tagline[1]}</span>{" "}<span>{tagline[2]}</span></>:brand.tagline}</h1>
-        <p>{hero?.body || "A nature-inspired retreat with private houses and individual bedroom stays. Make time for the people you came with."}</p>
+    <SignatureHero mosaic={photograph("garden-path").path} portal={safeImage(hero?.image_url) || photograph("courtyard-tree").path}>
+      <h1>{tagline ? <><span>{tagline[1]}</span>{" "}<span>{tagline[2]}</span></> : brand.tagline}</h1>
+      <p>{hero?.body || "Private houses and bedroom stays in a nature-inspired retreat."}</p>
+      <div className="signature-actions">
         <Link className="button pale" href="/havens">Explore our havens <ArrowUpRight size={17}/></Link>
+        <a className="text-link" href="#welcome">Discover AHO Havens <ArrowDown size={17}/></a>
       </div>
-      <div className="resort-hero-images">
-        <div className="resort-hero-primary">{safeImage(hero?.image_url) ?
-          <Photo url={hero!.image_url} alt={hero!.title} priority/>:
-          <PropertyPhoto photo={photograph("courtyard")} priority/>}</div>
-        <div className="resort-hero-secondary"><PropertyPhoto photo={photograph("garden-path")} priority/></div>
-      </div>
-    </div></section>
+    </SignatureHero>
     <section className="shell resort-reservation" aria-label="Plan your stay">
       {bookable ? <form className="search-bar resort-search" action="/book">
         <input type="hidden" name="property" value={bookable.id}/>

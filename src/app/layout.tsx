@@ -6,6 +6,9 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/cormorant-garamond";
 import "./style.css";
 import "./resort.css";
+import "./signature.css";
+import "./portal.css";
+import {ProfileDrawer} from "@/components/profile-drawer";
 import {Install} from "@/components/install";
 import {PublicNav} from "@/components/public-nav";
 import {appUrl,indexable,paymentConfig,supabaseConfigured} from "@/lib/config";
@@ -37,8 +40,9 @@ export default async function RootLayout({children}:{children:ReactNode}) {
     <header className="header resort-header">
       <div className="bar shell">
         <Wordmark logo={logo}/>
-        <PublicNav account={supabaseConfigured}/>
+        <PublicNav account={false}/>
         <Link href={bookable?"/book":"/contact"} className="button small header-book">{bookable?"Book now":property?"Enquire":"Plan a stay"} <ArrowUpRight size={15}/></Link>
+        <ProfileDrawer configured={supabaseConfigured}/>
       </div>
     </header>
     {children}
