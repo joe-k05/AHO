@@ -92,6 +92,8 @@ export const actions={
   reservation:{roles:operations,label:"Change reservation status",schema:z.object({id,state:z.enum(["checked_in","checked_out","cancelled","no_show"])}),
     fields:[choice("state","New status",["checked_in","checked_out","cancelled","no_show"])]},
   enquiry:{roles:events,label:"Change enquiry status",schema:z.object({id,state:z.enum(["new","reviewing","closed"])}),fields:[choice("state","Enquiry status",["new","reviewing","closed"])]},
+  enquiry_reply:{roles:events,label:"Reply in guest account",schema:z.object({id,body:z.string().trim().min(1).max(3000)}),
+    fields:[field("body","Reply to guest","textarea")]},
   quote:{roles:events,label:"Record quote revision",schema:z.object({id,items:z.string().min(3).max(4000)}),
     fields:[field("items","One item per line, as description | amount in paise","textarea")]},
   task:{roles:taskRoles,label:"Create task",schema:z.object({kind:z.enum(["maintenance","housekeeping"]),title:text,details:optional(paragraph),

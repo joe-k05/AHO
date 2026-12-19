@@ -73,3 +73,24 @@ test("private routes require sign-in; arbitrary booking references reveal no rec
   const response=await page.goto("/booking/10000000-0000-4000-8000-000000000001");
   expect(response?.status()).toBe(404);
 });
+
+test("the profile drawer, saved havens and reduced-motion hero work without a database",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/");
+  await expect(page.locator(".signature-o image")).toHaveAttribute("href",/courtyard-tree/);
+  await expect(page.locator(".signature-a canvas")).toBeHidden();
+  const trigger=page.getByRole("button",{name:"Open guest profile"});
+  await trigger.click();
+  const drawer=page.getByRole("dialog",{name:"Guest profile"});
+  await expect(drawer.getByRole("link",{name:"Admin Profile"})).toHaveAttribute("href","/admin");
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await page.goto("/havens/preview/aho-5");
+  await page.getByRole("button",{name:"Save haven"}).click();
+  await page.goto("/account/saved");
+  await expect(page.getByRole("main").getByRole("link",{name:"AHO 5",exact:true})).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button",{name:"Saved",exact:true})).toHaveAttribute("aria-pressed","true");
+  await page.getByRole("button",{name:"Saved",exact:true}).click();
+  await expect(page.getByText("Your saved havens will appear here.")).toBeVisible();
+});

@@ -1,3 +1,4 @@
+import {SaveHaven} from "@/components/saved-havens";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {Page} from "@/components/site";
@@ -21,6 +22,7 @@ export default async function HousePreview({params}:{params:Promise<{house:strin
       <p>Photographic preview. Rates and availability appear once this house has a published listing.</p>
       {property && <Link className="text-link" href="/contact">Enquire about a stay</Link>}
     </div>
+    <SaveHaven href={"/havens/preview/"+preview.id} name={preview.name}/>
     <PhotoGallery photos={photos} label={preview.name+" photographs"}/>
   </Page>;
 }

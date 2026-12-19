@@ -139,10 +139,15 @@ export default async function Management({params,searchParams}:{params:Promise<{
       }
       case "enquiries": {
         const rows=await list("enquiries","*,event_quotes(*)","created_at");
+        const linked=rows.filter(row=>row.guest_user_id).map(row=>str(row.id));
+        const replies=linked.length?await client.from("enquiry_replies").select("id,enquiry_id,body,created_at")
+          .eq("property_id",property).in("enquiry_id",linked).order("created_at",{ascending:false}).limit(200):null;
         return rows.length ? rows.map(row=><Item key={str(row.id)} title={str(row.kind)+" · "+str(row.name)+" · "+str(row.state)}>
           <p>{str(row.email)}</p><p className="prose">{str(row.message)}</p>
           {row.event_date != null && <p>{str(row.event_date)} · {str(row.guest_count)} guests</p>}
           <AdminForm property={property} command="enquiry" fixed={{id:str(row.id)}} initial={{state:row.state}}/>
+          {replies?.data?.filter(reply=>reply.enquiry_id===row.id).map(reply=><blockquote key={reply.id}><p className="prose">{reply.body}</p><time dateTime={reply.created_at}>{reply.created_at.slice(0,10)}</time></blockquote>)}
+          {Boolean(row.guest_user_id) && <AdminForm property={property} command="enquiry_reply" fixed={{id:str(row.id)}}/>}
           {row.kind==="event" && row.state!=="closed" && <AdminForm property={property} command="quote" fixed={{id:str(row.id)}}/>}
           {(row.event_quotes as Row[])?.map(quote=><div className="panel" key={str(quote.id)}>
             <p>Revision {str(quote.version)} · {money(Number(quote.total_paise))}</p>
